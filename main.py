@@ -1,3 +1,4 @@
+import asyncio
 import math
 import sys
 import pygame
@@ -265,7 +266,7 @@ class View:
         pygame.display.flip()
 
 # --- MVC: CONTROLLER (turns input into model updates, then asks the view to draw) ---
-def play_game():
+async def play_game():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("othello minimax ;p")
@@ -339,9 +340,10 @@ def play_game():
                 model.play(get_best_move(model.board), AI)
 
         clock.tick(60)
+        await asyncio.sleep(0)
 
 if __name__ == "__main__":
 
     # Student Lab Checklist Step 1 Test:
     # print(check_winner(['X', 'X', 'X', ' ', ' ', ' ', ' ', ' ', ' ']))
-    play_game()
+    asyncio.run(play_game())
