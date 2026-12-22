@@ -1,43 +1,48 @@
-# bot1.py - your minimax bot. It can play either color.
 import math
-from othello import apply_move, corners, get_available_moves, is_game_over, opponent
+from othello import *
 
-DEPTH = 2  # how many moves to look ahead after its own move
-
-
-def evaluate(board, me):
-    them = opponent(me)
-    score = board.count(me) - board.count(them)
+def evaluate(board, AI):
+    HUMAN = opponent(AI)
+    score = board.count(AI) - board.count(HUMAN)
     for i in corners:
-        if board[i] == me:
+        if board[i] == AI:
             score += 25
-        elif board[i] == them:
+        elif board[i] == HUMAN:
             score -= 25
     return score
 
-
-def minimax(board, depth, is_maximizing, me):
+def minimax(board, depth, is_maximizing, AI):
+    HUMAN = opponent(AI)
+    # TODO 3: Base Case (Terminal State)
+    # Call check_winner(board).
+    # - If result == AI: return 1
+    # - If result == HUMAN: return -1
+    # - If result == 'Draw': return 0
     if is_game_over(board):
-        # x1000 so a real win or loss always beats an evaluate() guess
-        return (board.count(me) - board.count(opponent(me))) * 1000
+        return board.count(AI) - board.count(HUMAN)
     if depth == 0:
-        return evaluate(board, me)
+        return evaluate(board, AI)
 
-    player = me if is_maximizing else opponent(me)
-    moves = get_available_moves(board, player)
+    player = AI if is_maximizing else HUMAN
+    moves = get_available_moves(board, None, player)
     if not moves:
-        return minimax(board, depth - 1, not is_maximizing, me)
+        return minimax(board, depth - 1, not is_maximizing, AI)
 
-    scores = [minimax(apply_move(board, move, player), depth - 1, not is_maximizing, me)
-              for move in moves]
-    return max(scores) if is_maximizing else min(scores)
+    scores = []
+    for move in get_available_moves(board, None, AI if is_maximizing else HUMAN):
+        new_board_state = apply_move(board, move, AI if is_maximizing else HUMAN)
+        scores.append(minimax(new_board_state, depth - 1, not is_maximizing, AI))
 
+    if is_maximizing:
+        return max(scores)
+    else:
+        return min(scores)
 
-def get_best_move(board, player):
+def get_best_move(board, AI):
     best_score = -math.inf
     best_move = None
-    for move in get_available_moves(board, player):
-        score = minimax(apply_move(board, move, player), DEPTH, False, player)
+    for move in get_available_moves(board, None, AI):
+        score = minimax(apply_move(board, move, AI), 2, False, AI)
         if score > best_score:
             best_score = score
             best_move = move
