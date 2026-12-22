@@ -10,7 +10,7 @@
 | `bot1.py` | bot that looks ahead with minimax |
 | `bot2.py` | bot that flips the most pieces it can |
 | `draw.py` | drawing |
-| `main.py` | the pygame window; pick the players at the top |
+| `main.py` | the pygame window; pick the bots at the top |
 | `botvsbot.py` | many games with no window |
 
 ## Adding a bot
@@ -22,4 +22,5 @@ Make a new file, such as `bot3.py`, with this function:
         # player: the color you are playing, 'B' or 'W'
         # return: the index (0-63) of a legal move
 
-Then import it in `main.py` or `botvsbot.py` and set it as one of the players.
+Then import it in `main.py` and set `black_bot` or `white_bot` to it.
+Set `white_bot = None` to play as blue yourself.
