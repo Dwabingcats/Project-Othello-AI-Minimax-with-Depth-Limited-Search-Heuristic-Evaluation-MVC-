@@ -3,12 +3,11 @@ import sys
 import pygame
 import othello
 import bot1
-import bot2
 from othello import *
 from draw import *
 
 black_bot = bot1
-white_bot = bot2
+white_bot = None
 
 # --- MVC: CONTROLLER (turns input into model updates, then asks the view to draw) ---
 async def play_game():
